@@ -1,34 +1,34 @@
 ---
 layout: default
-title: 学习笔记
+title: 笔记
 permalink: /notes/
 ---
 <section class="page-wrap page-top">
-  <p class="eyebrow">FIELD NOTES / 02</p>
-  <div class="page-title-row"><div><h1>学习笔记</h1><p class="page-lede">定义、推导、代码与参考资料，按主题慢慢整理。</p></div><span class="big-index">N.</span></div>
+  <p class="eyebrow">NOTES / 随手记录与专题整理</p>
+  <div class="page-title-row"><div><h1>笔记</h1><p class="page-lede">可以是课程内容、读书摘记、技术细节，或任何值得留存的东西。</p></div><span class="big-index">N.</span></div>
   <div class="notes-toolbar">
-    <label class="search-box"><span aria-hidden="true">⌕</span><input id="note-search" type="search" placeholder="搜索标题、摘要或标签" aria-label="搜索笔记"></label>
+    <label class="search-box"><span aria-hidden="true">⌕</span><input id="archive-search" type="search" placeholder="搜索标题、摘要或标签" aria-label="搜索笔记"></label>
     <div class="filter-list" role="group" aria-label="按主题筛选笔记">
       <button class="filter-button is-active" type="button" data-filter="all">全部</button>
-      <button class="filter-button" type="button" data-filter="密码分析">密码分析</button>
+      <button class="filter-button" type="button" data-filter="学习">学习</button>
+      <button class="filter-button" type="button" data-filter="阅读">阅读</button>
+      <button class="filter-button" type="button" data-filter="项目">项目</button>
       <button class="filter-button" type="button" data-filter="密码学">密码学</button>
-      <button class="filter-button" type="button" data-filter="MPC">MPC</button>
-      <button class="filter-button" type="button" data-filter="代码实验">代码实验</button>
     </div>
   </div>
-  <div class="notes-list" id="notes-list">
+  <div class="notes-list" id="archive-list">
     {% assign notes = site.notes | sort: 'date' | reverse %}
     {% for note in notes %}
-      {% assign tags_text = note.tags | join: ' ' %}
+      {% assign tags_text = note.tags | join: '|' %}
       <article class="note-row" data-tags="{{ tags_text | downcase | escape }}" data-search="{{ note.title | downcase | escape }} {{ note.summary | downcase | escape }} {{ tags_text | downcase | escape }}">
         <span class="row-date">{{ note.date | date: "%Y.%m.%d" }}</span>
         <div class="row-body"><a href="{{ note.url | relative_url }}"><h2>{{ note.title | escape }} <span>↗</span></h2></a><p>{{ note.summary | escape }}</p><div class="row-tags">{% for tag in note.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</div></div>
         <span class="row-type">NOTE / {{ forloop.index | prepend: '0' }}</span>
       </article>
     {% else %}
-      <div class="empty-state empty-large"><span>0 → 1</span><h2>从第一篇开始。</h2><p>复制仓库根目录的 `NOTE_TEMPLATE.md` 到 `_notes/`，写下标题、摘要、定义、推导和参考来源。</p></div>
+      <div class="empty-state empty-large"><span>0 → 1</span><h2>从第一条开始。</h2><p>复制仓库根目录的 `NOTE_TEMPLATE.md` 到 `_notes/`，用自己的结构记录想法、阅读、学习过程或项目细节。</p></div>
     {% endfor %}
-    <p class="no-results" id="no-results" hidden>没有匹配的笔记。换个关键词或主题试试。</p>
+    <p class="no-results" id="archive-no-results" hidden>没有匹配的记录。换个关键词或主题试试。</p>
   </div>
 </section>
 
