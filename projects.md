@@ -1,18 +1,18 @@
 ---
 layout: default
-title: 代码实验
+title: 项目
 permalink: /projects/
 ---
 <section class="page-wrap page-top">
-  <p class="eyebrow">CODE / 03</p>
-  <div class="page-title-row"><div><h1>代码实验</h1><p class="page-lede">让每段代码都能回到它要说明的问题。</p></div><span class="big-index">C.</span></div>
+  <p class="eyebrow">PROJECTS / 03</p>
+  <div class="page-title-row"><div><h1>项目</h1><p class="page-lede">项目、实验和持续中的小作品，按需要慢慢补充。</p></div><span class="big-index">P.</span></div>
   <div class="project-intro">
-    <div class="project-symbol">{ }</div>
-    <div><p>代码记录可以很轻：短片段放在对应笔记里；依赖较多或需要复现的实验，单独放到 GitHub 仓库，并在笔记的 `code_url` 字段里链接。</p><p>每个实验建议保留运行环境、输入参数、预期输出和安全限制。这样以后换实现或重新做实验时，能复用同一套记录方法。</p></div>
+    <div class="project-symbol">↗</div>
+    <div><p>这里用来展示做过或正在做的事情。项目可以是软件、研究实验、写作计划，也可以是一个长期维护的小工具。</p><p>每个条目会尽量写清目标、过程、结果和相关链接。当前先放入这个站点和一份教学代码示例，后续可以继续扩展。</p></div>
   </div>
   <div class="project-cards">
-    <article class="project-card"><span class="project-label">NOTE → CODE</span><h2>从笔记链接实验</h2><p>每篇笔记的 front matter 可以添加 `code_url`，文章页会自动出现配套代码入口。</p></article>
-    <article class="project-card"><span class="project-label">REPRODUCIBILITY</span><h2>让结果能重现</h2><p>记录语言版本、依赖、种子、参数与观察结果，避免只有截图而没有实验条件。</p></article>
+    <article class="project-card"><span class="project-label">PERSONAL SITE</span><h2>个人博客与笔记</h2><p>用 Jekyll 和 GitHub Pages 搭建的个人博客，可持续添加文章、笔记和项目记录。</p><a class="text-link" href="https://github.com/handsomeeng/handsomeeng.github.io">查看仓库 →</a></article>
+    <article class="project-card"><span class="project-label">CODE EXAMPLE</span><h2>Shamir 秘密分享</h2><p>配套笔记的教学实现，演示有限域上的多项式份额与秘密重构。</p><a class="text-link" href="https://github.com/handsomeeng/handsomeeng.github.io/blob/main/examples/shamir_secret_sharing.py">查看 Python 示例 →</a></article>
   </div>
 </section>
 
