@@ -1,5 +1,5 @@
-title: "密码与计算 | handsomeeng"
-description: "密码学、密码分析与安全多方计算的学习笔记和代码实验。"
+title: "handsomeeng · 个人博客"
+description: "随笔、学习记录、项目过程，以及偶尔整理成文的笔记。"
 url: "https://handsomeeng.github.io"
 baseurl: ""
 lang: "zh-CN"
@@ -14,6 +14,11 @@ collections:
     permalink: /notes/:name/
 
 defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: article
   - scope:
       path: ""
       type: notes
