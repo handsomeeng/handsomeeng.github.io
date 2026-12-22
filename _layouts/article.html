@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<article class="note-article page-wrap">
+  <a class="back-link" href="{{ '/journal/' | relative_url }}">← 返回文章目录</a>
+  <header class="article-header">
+    <p class="eyebrow">{% if page.categories and page.categories.size > 0 %}{{ page.categories | join: ' / ' }}{% else %}文章{% endif %}</p>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.summary %}<p class="article-summary">{{ page.summary | escape }}</p>{% endif %}
+    <div class="article-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>{% for tag in page.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</div>
+  </header>
+  <div class="prose">{{ content }}</div>
+  {% if page.references and page.references.size > 0 %}
+    <section class="references"><h2>延伸阅读</h2><ul>{% for reference in page.references %}<li><a href="{{ reference.url }}" target="_blank" rel="noopener noreferrer">{{ reference.title | escape }}</a></li>{% endfor %}</ul></section>
+  {% endif %}
+  <div class="article-end"><span>先记到这里。</span><a href="{{ '/journal/' | relative_url }}">继续读文章 →</a></div>
+</article>
+
