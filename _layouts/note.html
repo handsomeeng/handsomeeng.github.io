@@ -1,0 +1,28 @@
+---
+layout: default
+---
+<article class="note-article page-wrap">
+  <a class="back-link" href="{{ '/notes/' | relative_url }}">← 返回笔记目录</a>
+  <header class="article-header">
+    <p class="eyebrow">学习笔记{% if page.series %} / {{ page.series }}{% endif %}</p>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="article-summary">{{ page.summary | escape }}</p>
+    <div class="article-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+      {% for tag in page.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+    </div>
+    {% if page.code_url and page.code_url != "" %}
+      <a class="button button-small" href="{{ page.code_url }}" target="_blank" rel="noopener noreferrer">查看配套代码 ↗</a>
+    {% endif %}
+  </header>
+  <div class="prose">{{ content }}</div>
+  {% if page.references and page.references.size > 0 %}
+    <section class="references">
+      <h2>参考资料</h2>
+      <ul>{% for reference in page.references %}<li><a href="{{ reference.url }}" target="_blank" rel="noopener noreferrer">{{ reference.title | escape }}</a></li>{% endfor %}</ul>
+    </section>
+  {% endif %}
+  <div class="article-end"><span>到这里先记下。</span><a href="{{ '/notes/' | relative_url }}">继续浏览笔记 →</a></div>
+</article>
+
+
