@@ -1,7 +1,7 @@
 ---
 title: "Shamir 秘密分享：多项式视角"
 date: 2026-12-22
-tags: [密码学, MPC, 代码实验]
+tags: [学习, 密码学, MPC, 代码实验]
 summary: "用有限域上的低次多项式，把阈值重构写成拉格朗日插值。"
 code_url: "https://github.com/handsomeeng/handsomeeng.github.io/blob/main/examples/shamir_secret_sharing.py"
 references:
