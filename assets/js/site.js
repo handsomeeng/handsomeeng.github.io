@@ -1,11 +1,11 @@
 (() => {
-  const search = document.querySelector('#note-search');
-  const list = document.querySelector('#notes-list');
+  const search = document.querySelector('#archive-search');
+  const list = document.querySelector('#archive-list');
   if (!search || !list) return;
 
   const cards = [...list.querySelectorAll('.note-row')];
   const buttons = [...document.querySelectorAll('[data-filter]')];
-  const noResults = document.querySelector('#no-results');
+  const noResults = document.querySelector('#archive-no-results');
   let activeTag = 'all';
 
   const update = () => {
@@ -13,7 +13,7 @@
     let visible = 0;
     for (const card of cards) {
       const textMatches = card.dataset.search.includes(query);
-      const tags = card.dataset.tags.split(/\s+/);
+      const tags = card.dataset.tags.split('|');
       const tagMatches = activeTag === 'all' || tags.includes(activeTag.toLocaleLowerCase());
       const show = textMatches && tagMatches;
       card.hidden = !show;
