@@ -4,7 +4,7 @@ layout: default
 <article class="note-article page-wrap">
   <a class="back-link" href="{{ '/notes/' | relative_url }}">← 返回笔记目录</a>
   <header class="article-header">
-    <p class="eyebrow">学习笔记{% if page.series %} / {{ page.series }}{% endif %}</p>
+    <p class="eyebrow">笔记{% if page.series %} / {{ page.series }}{% endif %}</p>
     <h1>{{ page.title | escape }}</h1>
     <p class="article-summary">{{ page.summary | escape }}</p>
     <div class="article-meta">
@@ -22,7 +22,7 @@ layout: default
       <ul>{% for reference in page.references %}<li><a href="{{ reference.url }}" target="_blank" rel="noopener noreferrer">{{ reference.title | escape }}</a></li>{% endfor %}</ul>
     </section>
   {% endif %}
-  <div class="article-end"><span>到这里先记下。</span><a href="{{ '/notes/' | relative_url }}">继续浏览笔记 →</a></div>
+  <div class="article-end"><span>先记到这里。</span><a href="{{ '/notes/' | relative_url }}">继续浏览笔记 →</a></div>
 </article>
 
 
