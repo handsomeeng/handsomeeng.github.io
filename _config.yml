@@ -1,0 +1,30 @@
+title: "密码与计算 | handsomeeng"
+description: "密码学、密码分析与安全多方计算的学习笔记和代码实验。"
+url: "https://handsomeeng.github.io"
+baseurl: ""
+lang: "zh-CN"
+timezone: "Asia/Shanghai"
+markdown: kramdown
+highlighter: rouge
+permalink: /journal/:year/:month/:day/:title/
+
+collections:
+  notes:
+    output: true
+    permalink: /notes/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: notes
+    values:
+      layout: note
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - NOTE_TEMPLATE.md
+  - README.md
+  - vendor
+
+
