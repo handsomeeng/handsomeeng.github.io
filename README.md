@@ -1,28 +1,32 @@
-# 密码与计算：个人主页与学习笔记
+# handsomeeng · 个人博客
 
-一个适用于 GitHub Pages 的轻量 Jekyll 站点。页面模板与 Markdown 内容分开；新增文章通常只需要复制 `NOTE_TEMPLATE.md`，填写元数据并写正文。
+一个适用于 GitHub Pages 的轻量 Jekyll 个人博客。内容主题不设限，文章、笔记和项目记录分开归档，全部使用 Markdown 编写。
 
 ## 内容结构
 
-- `_notes/`：每篇笔记一个 Markdown 文件，带标题、日期、标签和摘要。
-- `index.html`：个人主页与最近更新。
+- `_posts/`：适合连续阅读的文章，使用 Jekyll 的日期文件名。
+- `_notes/`：短记录、专题笔记和以后需要快速查阅的内容。
+- `index.html`：个人首页和最近文章、笔记。
+- `journal.html`：可搜索、可按主题筛选的文章目录。
 - `notes.html`：可搜索、可按标签筛选的笔记目录。
-- `projects.md`：代码实验与相关仓库入口。
-- `about.md`：个人简介与站点说明。
-- `assets/`：统一样式与少量筛选交互。
+- `projects.md`：项目与小作品索引。
+- `about.md`：关于页面。
+- `assets/`：统一样式和归档筛选交互。
 
 ## 新增笔记
 
-1. 复制根目录的 `NOTE_TEMPLATE.md` 到 `_notes/`，文件名使用小写英文和连字符。
-2. 填写 front matter 的 `title`、`date`、`tags`、`summary`。
-3. 需要展示代码时使用 fenced code block，例如 ```` ```python ````；公式使用 `$...$` 或 `$$...$$`。
-4. 在“参考资料”中注明论文、教材或原始博客；代码实验可以链接到单独的仓库或 `examples/` 目录。
-5. 推送到默认分支后，GitHub Actions 会构建并发布 Pages。
+文章：复制 `POST_TEMPLATE.md` 到 `_posts/`，文件名使用 `YYYY-MM-DD-short-title.md`，再填写标题、分类、标签和正文。
+
+笔记：复制 `NOTE_TEMPLATE.md` 到 `_notes/`，文件名使用小写英文和连字符，再补充标题、日期、标签和摘要。
+
+项目：在 `projects.md` 中增加项目卡片，写清目标、过程和相关链接。
+
+推送到 `main` 后，GitHub Actions 会构建并发布 Pages。
 
 ## 发布
 
 仓库需要名为 `handsomeeng.github.io`，并在 **Settings → Pages → Build and deployment → Source** 中选择 **GitHub Actions**。工作流位于 `.github/workflows/pages.yml`。
 
-笔记是公开网站内容。发布前请确认没有课程受限材料、他人博客原文、密钥或不应公开的个人信息；外部资料请用自己的话整理并标注来源。
+站点是公开内容。发布前检查个人信息、密钥和引用材料；外部资料请用自己的话整理并标注来源。
 
 
