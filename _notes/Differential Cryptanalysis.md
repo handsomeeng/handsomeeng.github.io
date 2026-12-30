@@ -1,5 +1,5 @@
 ---
-title: "Differential Cryptanalysis"
+title: "差分密码分析：Differential Cryptanalysis"
 date: 2026-12-23
 tags: [学习, 密码分析, 代码实验]
 summary: "利用差分（异或）后的输入明文经过多轮加密之后对应特定输出差分的不均匀性建立区分期，进而恢复密钥"
