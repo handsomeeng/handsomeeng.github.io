@@ -1,0 +1,22 @@
+body {
+  margin: 0 auto;
+  padding: 26px clamp(16px, 5vw, 48px) 64px;
+  font: 16px/1.9 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #263e3a;
+  background: #f6f7f2;
+  overflow-wrap: anywhere;
+  max-width: 760px;
+}
+[data-key-path="title"] { font-size: clamp(26px, 5vw, 44px); line-height: 1.35; letter-spacing: -.035em; font-weight: 700; }
+[data-key-path="title"] p { margin: 0 0 12px; }
+[data-key-path="date"], [data-key-path="tags"], [data-key-path="categories"] { color: #146d61; font-size: 13px; }
+[data-key-path="summary"] { color: #647670; }
+[data-key-path="body"] { border-top: 1px solid #ccd9d1; padding-top: 20px; margin-top: 22px; }
+[data-key-path="body"] :is(h1,h2,h3) { color: #172525; line-height: 1.45; }
+[data-key-path="body"] img { max-width: 100%; height: auto; border-radius: 5px; }
+[data-key-path="body"] a { color: #096c60; text-underline-offset: .21em; }
+[data-key-path="body"] blockquote { margin: 20px 0; padding: 0 18px; border-left: 3px solid #81b9a9; }
+[data-key-path="body"] pre { background: #172525; color: #e3f0e9; padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 14px; line-height: 1.6; }
+[data-key-path="body"] table { border-collapse: collapse; display: block; overflow-x: auto; }
+[data-key-path="body"] :is(th,td) { border: 1px solid #cbd8d0; padding: 6px 12px; }
+[data-key-path="body"] .katex-display { overflow-x: auto; overflow-y: hidden; }

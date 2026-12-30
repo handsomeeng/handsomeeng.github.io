@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>写作台 · handsomeeng</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./welcome.css">
+</head>
+<body>
+  <div id="welcome">
+    <header>
+      <a class="brand" href="/"><img src="/assets/favicon.svg" alt="" width="33" height="33">handsomeeng</a>
+      <a class="home" href="/">返回博客 <span aria-hidden="true">↗</span></a>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="label"><i></i> PERSONAL JOURNAL</p>
+        <h1>写作台</h1>
+        <p>写一篇文章，或随手记几笔。</p>
+        <svg class="sketch" viewBox="0 0 360 212" fill="none" stroke="#1b4842" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke="#b8d6cd" d="M26 178h307M9 188h176m18 0h93" />
+          <circle cx="269" cy="63" r="43" fill="#f4bd91" stroke="none"/>
+          <path d="M73 64 24 163l124 17 135-18-14-94-102 3z" fill="#0f786b"/>
+          <path d="m74 58-38 97 115 19 124-19-12-96-99 10z" fill="#cee6da"/>
+          <path d="M87 44c32-3 60 3 78 20l-14 108c-16-15-54-25-107-24z" fill="#fffefa"/>
+          <path d="M165 64c28-20 54-24 92-23l11 107c-58-1-99 12-117 24z" fill="#fffefa"/>
+          <path d="m84 71 18 1m-24 12c29 0 51 7 66 14m-71 1c30-1 51 6 66 13m-70 2c21 0 33 0 48 5m69-38c13-8 33-12 58-13m-60 26c19-8 36-12 49-12m-51 27c14-6 31-10 47-12" stroke="#83aea1"/>
+          <path d="m177 159-7 33 10-6 8 5 7-37" fill="#df7546"/>
+          <g transform="rotate(32 266 86)">
+            <rect x="258" y="8" width="14" height="112" rx="5" fill="#123f39"/>
+            <path d="M258 112h14v10l-7 18-7-18z" fill="#f8ca88"/>
+            <path d="M265 140v-16m-7-96h14" stroke="#fffefa"/>
+          </g>
+          <path d="m55 32 5-12 4 12 10 3-10 3-4 11-5-11-9-3z" fill="#88c9b3" stroke="none"/>
+        </svg>
+      </section>
+      <section class="connect" aria-labelledby="connect-title">
+        <h2 id="connect-title">首次连接 GitHub</h2>
+        <p>用自己的 GitHub 账号授权这一个仓库，之后可在这里直接写作和发布。</p>
+        <ol>
+          <li><a href="https://github.com/settings/personal-access-tokens/new?name=handsomeeng%20Blog%20Editor&amp;target_name=handsomeeng&amp;contents=write" target="_blank" rel="noopener noreferrer">在 GitHub 创建精细权限令牌 ↗</a></li>
+          <li>选择 <b>Only select repositories</b>，只勾选 <b>handsomeeng.github.io</b>。确认 <b>Contents</b> 为 <b>Read and write</b>，生成并复制令牌。</li>
+          <li>进入编辑器，选「使用访问令牌登录」，把令牌粘贴到登录框中。</li>
+        </ol>
+        <button id="enter" type="button">进入编辑器 <span aria-hidden="true">→</span></button>
+        <small>登录信息由编辑器保存在这个浏览器中。请使用自己的设备。</small>
+      </section>
+    </main>
+    <footer><span>handsomeeng.github.io</span><a href="https://github.com/handsomeeng/handsomeeng.github.io/actions" target="_blank" rel="noopener noreferrer">查看发布进度 ↗</a></footer>
+  </div>
+  <div id="progress" role="status" hidden>
+    <img src="/assets/favicon.svg" width="42" height="42" alt="">
+    <p id="message">正在打开写作台…</p>
+    <a id="retry" href="./" hidden>重新加载</a>
+    <a href="./?guide">查看登录说明</a>
+  </div>
+  <noscript>请在浏览器中启用 JavaScript 以使用写作台。</noscript>
+  <script src="./writer.js"></script>
+</body>
+</html>

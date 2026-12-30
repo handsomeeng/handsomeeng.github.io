@@ -9,23 +9,18 @@ permalink: /journal/
   <div class="notes-toolbar">
     <label class="search-box"><span aria-hidden="true">⌕</span><input id="archive-search" type="search" placeholder="搜索标题、摘要或标签" aria-label="搜索文章"></label>
     <div class="filter-list" role="group" aria-label="按主题筛选文章">
-      <button class="filter-button is-active" type="button" data-filter="all">全部</button>
-      <button class="filter-button" type="button" data-filter="随笔">随笔</button>
-      <button class="filter-button" type="button" data-filter="阅读">阅读</button>
-      <button class="filter-button" type="button" data-filter="学习">学习</button>
-      <button class="filter-button" type="button" data-filter="项目">项目</button>
-      <button class="filter-button" type="button" data-filter="技术">技术</button>
+      <button class="filter-button is-active" type="button" data-filter="" aria-pressed="true">全部</button>
     </div>
   </div>
   <div class="notes-list" id="archive-list">
     {% assign posts = site.posts | sort: 'date' | reverse %}
     {% for post in posts %}
-      {% assign labels = post.categories | concat: post.tags %}
-      {% assign labels_text = labels | join: '|' %}
+      {% assign labels = post.categories | concat: post.tags | uniq %}
+      {% assign labels_text = labels | join: ' ' %}
       {% assign excerpt = post.summary | default: post.excerpt | strip_html | strip_newlines %}
-      <article class="note-row" data-tags="{{ labels_text | downcase | escape }}" data-search="{{ post.title | downcase | escape }} {{ excerpt | downcase | escape }} {{ labels_text | downcase | escape }}">
+      <article class="note-row" data-tags="{{ labels | jsonify | escape }}" data-search="{{ post.title | downcase | escape }} {{ excerpt | downcase | escape }} {{ labels_text | downcase | escape }}">
         <span class="row-date">{{ post.date | date: "%Y.%m.%d" }}</span>
-        <div class="row-body"><a href="{{ post.url | relative_url }}"><h2>{{ post.title | escape }} <span>↗</span></h2></a><p>{{ excerpt | escape }}</p><div class="row-tags">{% for category in post.categories %}<span class="tag">{{ category }}</span>{% endfor %}{% for tag in post.tags limit: 2 %}<span class="tag">{{ tag }}</span>{% endfor %}</div></div>
+        <div class="row-body"><a href="{{ post.url | relative_url }}"><h2>{{ post.title | escape }} <span>↗</span></h2></a><p>{{ excerpt | escape }}</p><div class="row-tags">{% for category in post.categories %}<span class="tag">{{ category | escape }}</span>{% endfor %}{% for tag in post.tags limit: 2 %}<span class="tag">{{ tag | escape }}</span>{% endfor %}</div></div>
         <span class="row-type">ARTICLE / {{ forloop.index | prepend: '0' }}</span>
       </article>
     {% else %}
@@ -34,4 +29,3 @@ permalink: /journal/
     <p class="no-results" id="archive-no-results" hidden>没有匹配的文章。换个关键词或主题试试。</p>
   </div>
 </section>
-

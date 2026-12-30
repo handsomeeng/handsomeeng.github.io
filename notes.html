@@ -9,27 +9,21 @@ permalink: /notes/
   <div class="notes-toolbar">
     <label class="search-box"><span aria-hidden="true">⌕</span><input id="archive-search" type="search" placeholder="搜索标题、摘要或标签" aria-label="搜索笔记"></label>
     <div class="filter-list" role="group" aria-label="按主题筛选笔记">
-      <button class="filter-button is-active" type="button" data-filter="all">全部</button>
-      <button class="filter-button" type="button" data-filter="学习">学习</button>
-      <button class="filter-button" type="button" data-filter="阅读">阅读</button>
-      <button class="filter-button" type="button" data-filter="项目">项目</button>
-      <button class="filter-button" type="button" data-filter="密码学">密码学</button>
+      <button class="filter-button is-active" type="button" data-filter="" aria-pressed="true">全部</button>
     </div>
   </div>
   <div class="notes-list" id="archive-list">
     {% assign notes = site.notes | sort: 'date' | reverse %}
     {% for note in notes %}
-      {% assign tags_text = note.tags | join: '|' %}
-      <article class="note-row" data-tags="{{ tags_text | downcase | escape }}" data-search="{{ note.title | downcase | escape }} {{ note.summary | downcase | escape }} {{ tags_text | downcase | escape }}">
+      {% assign tags_text = note.tags | join: ' ' %}
+      <article class="note-row" data-tags="{{ note.tags | jsonify | escape }}" data-search="{{ note.title | downcase | escape }} {{ note.summary | downcase | escape }} {{ tags_text | downcase | escape }}">
         <span class="row-date">{{ note.date | date: "%Y.%m.%d" }}</span>
-        <div class="row-body"><a href="{{ note.url | relative_url }}"><h2>{{ note.title | escape }} <span>↗</span></h2></a><p>{{ note.summary | escape }}</p><div class="row-tags">{% for tag in note.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</div></div>
+        <div class="row-body"><a href="{{ note.url | relative_url }}"><h2>{{ note.title | escape }} <span>↗</span></h2></a><p>{{ note.summary | escape }}</p><div class="row-tags">{% for tag in note.tags %}<span class="tag">{{ tag | escape }}</span>{% endfor %}</div></div>
         <span class="row-type">NOTE / {{ forloop.index | prepend: '0' }}</span>
       </article>
     {% else %}
-      <div class="empty-state empty-large"><span>0 → 1</span><h2>从第一条开始。</h2><p>复制仓库根目录的 `NOTE_TEMPLATE.md` 到 `_notes/`，用自己的结构记录想法、阅读、学习过程或项目细节。</p></div>
+      <div class="empty-state empty-large"><span>0 → 1</span><h2>从第一条开始。</h2><p>这里会陆续收录随手记下的想法和资料。</p></div>
     {% endfor %}
     <p class="no-results" id="archive-no-results" hidden>没有匹配的记录。换个关键词或主题试试。</p>
   </div>
 </section>
-
-

@@ -1,35 +1,63 @@
 (() => {
   const search = document.querySelector('#archive-search');
   const list = document.querySelector('#archive-list');
-  if (!search || !list) return;
+  const filters = document.querySelector('.filter-list');
+  if (!search || !list || !filters) return;
 
-  const cards = [...list.querySelectorAll('.note-row')];
-  const buttons = [...document.querySelectorAll('[data-filter]')];
-  const noResults = document.querySelector('#archive-no-results');
-  let activeTag = 'all';
-
-  const update = () => {
-    const query = search.value.trim().toLocaleLowerCase();
-    let visible = 0;
-    for (const card of cards) {
-      const textMatches = card.dataset.search.includes(query);
-      const tags = card.dataset.tags.split('|');
-      const tagMatches = activeTag === 'all' || tags.includes(activeTag.toLocaleLowerCase());
-      const show = textMatches && tagMatches;
-      card.hidden = !show;
-      if (show) visible += 1;
+  const normalize = value => value.trim().toLocaleLowerCase();
+  const topics = new Map();
+  const rows = [...list.querySelectorAll('.note-row')].map(row => {
+    let labels;
+    try { labels = JSON.parse(row.dataset.tags); }
+    catch { labels = row.dataset.tags.split('|'); }
+    const keys = new Set();
+    for (const label of [labels].flat().filter(v => v != null)) {
+      const name = String(label).trim();
+      const key = normalize(name);
+      if (!key) continue;
+      if (!topics.has(key)) topics.set(key, name);
+      keys.add(key);
     }
-    if (noResults) noResults.hidden = visible !== 0;
-  };
+    return { row, keys, text: normalize(row.dataset.search) };
+  });
 
-  for (const button of buttons) {
-    button.addEventListener('click', () => {
-      activeTag = button.dataset.filter;
-      for (const sibling of buttons) sibling.classList.toggle('is-active', sibling === button);
-      update();
-    });
+  const allButton = filters.querySelector('button');
+  allButton.dataset.filter = '';
+  filters.replaceChildren(allButton);
+  for (const [key, label] of topics) {
+    const button = document.createElement('button');
+    button.className = 'filter-button';
+    button.type = 'button';
+    button.dataset.filter = key;
+    button.textContent = label;
+    button.setAttribute('aria-pressed', 'false');
+    filters.append(button);
   }
+
+  const noResults = document.querySelector('#archive-no-results');
+  let selected = '';
+  function update() {
+    const query = normalize(search.value);
+    let shown = 0;
+    for (const { row, keys, text } of rows) {
+      const match = (!selected || keys.has(selected)) && text.includes(query);
+      row.hidden = !match;
+      row.style.display = match ? '' : 'none';
+      if (match) shown++;
+    }
+    if (noResults) noResults.hidden = shown > 0 || rows.length === 0;
+  }
+
+  filters.addEventListener('click', event => {
+    const button = event.target.closest('button[data-filter]');
+    if (!button) return;
+    selected = button.dataset.filter;
+    for (const sibling of filters.querySelectorAll('button')) {
+      sibling.classList.toggle('is-active', sibling === button);
+      sibling.setAttribute('aria-pressed', String(sibling === button));
+    }
+    update();
+  });
   search.addEventListener('input', update);
+  update();
 })();
-
-

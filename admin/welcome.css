@@ -1,0 +1,74 @@
+#welcome, #progress {
+  --ink: #16312f;
+  --accent: #056e60;
+  --quiet: #536a65;
+  box-sizing: border-box;
+  font: 16px/1.75 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: #f6f7f2;
+}
+body:has(> #welcome) { margin: 0; background: #f6f7f2; }
+#welcome { display: flex; min-height: 100vh; min-height: 100svh; flex-direction: column; }
+#welcome[hidden], #progress[hidden] { display: none; }
+#welcome a, #progress a { text-decoration: none; color: var(--accent); font-weight: 600; }
+#welcome a:hover, #progress a:hover { text-decoration: underline; text-underline-offset: 4px; }
+#welcome header, #welcome footer {
+  width: min(1120px, 89%); margin: auto; padding: 23px 0;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 14px; gap: 14px;
+}
+#welcome header { border-bottom: 1px solid #d9e2db; }
+#welcome .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 17px; letter-spacing: -.03em; }
+#welcome .home span { margin-left: 6px; }
+#welcome main {
+  width: min(970px, 89%); margin: auto; padding: clamp(38px, 8vh, 105px) 0;
+  display: grid; grid-template-columns: .94fr 1.06fr; align-items: center; gap: 6%;
+}
+#welcome .intro { padding-left: 5%; }
+#welcome p { margin: 0; color: var(--quiet); }
+#welcome .label, #welcome footer span { font: 12px/1.5 Consolas, monospace; letter-spacing: .12em; }
+#welcome .label { color: var(--accent); }
+#welcome .label i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin: 0 10px 0 2px; background: #d36d3f; }
+#welcome h1 { font-size: clamp(48px, 6.1vw, 78px); line-height: 1.15; margin: 20px 0; letter-spacing: -.055em; }
+#welcome .intro p:not(.label) { font-size: 18px; }
+#welcome .sketch { display: block; width: min(100%, 350px); height: auto; margin: 40px 0 0 -2%; }
+#welcome .connect { padding: clamp(25px, 3.5vw, 45px); background: #fff; border: 1px solid #dbe4dd; border-radius: 18px; box-shadow: 0 12px 40px #183c3107; }
+#welcome h2 { margin: 0 0 9px; font-size: 25px; line-height: 1.4; letter-spacing: -.035em; }
+#welcome .connect p, #welcome li { font-size: 14px; }
+#welcome ol { margin: 25px 0; padding: 0; list-style: none; counter-reset: step; }
+#welcome li { position: relative; padding-left: 35px; margin: 15px 0; counter-increment: step; overflow-wrap: anywhere; }
+#welcome li::before {
+  content: counter(step); position: absolute; left: 0; top: 1px;
+  width: 23px; text-align: center; background: #e5f3ed; border-radius: 50%; color: var(--accent);
+  font: bold 12px/23px system-ui;
+}
+#welcome b { font-weight: 600; }
+#welcome #enter {
+  cursor: pointer; border: none; padding: 13px 18px; width: 100%; border-radius: 9px;
+  line-height: 1.6; font-family: inherit; font-size: 16px; font-weight: 600;
+  background: var(--accent); color: white; display: flex; justify-content: space-between; align-items: center;
+}
+#welcome #enter span { font-size: 20px; line-height: 1.25; }
+#welcome #enter:hover { background: #07584d; }
+#welcome small { color: var(--quiet); display: block; font-size: 12px; margin-top: 13px; }
+#welcome footer { color: var(--quiet); font-size: 12px; border-top: 1px solid #d9e2db; }
+#welcome footer span { letter-spacing: 0; }
+#progress { padding: 30vh 24px 0; text-align: center; }
+#progress a { display: inline-block; font-size: 14px; margin: 0 8px; }
+#progress a[hidden] { display: none; }
+@media (max-width: 760px) {
+  #welcome main { display: block; max-width: 500px; }
+  #welcome .intro { padding: 0; position: relative; margin-bottom: 24px; }
+  #welcome h1 { font-size: 46px; margin: 10px 0 12px; }
+  #welcome .sketch { position: absolute; width: 32%; right: 0; top: 0; margin: 0; }
+  #welcome .intro p:not(.label) { font-size: 15px; }
+  #welcome .label { font-size: 10px; }
+  #welcome .connect { padding: 23px; }
+  #welcome header, #welcome footer { padding: 16px 0; }
+  #welcome footer span { font-size: 11px; }
+}
+@media (max-width: 360px) {
+  #welcome .sketch { display: none; }
+  #welcome header { font-size: 12px; }
+  #welcome .connect { padding: 18px; }
+}
