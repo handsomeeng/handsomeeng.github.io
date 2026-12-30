@@ -29,6 +29,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - NOTE_TEMPLATE.md
+  - POST_TEMPLATE.md
   - README.md
   - vendor
 
